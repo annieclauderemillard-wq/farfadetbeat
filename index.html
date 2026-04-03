@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FarfadetBeat 🍀 — Rapper · Producer · Sound Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;600;700&family=Rajdhani:wght@300;400;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black:      #06080a;
+      --dark:       #0c1014;
+      --green:      #2ecc5c;
+      --green-dim:  rgba(46,204,92,0.18);
+      --gold:       #e8b84b;
+      --gold-bright:#f5d06a;
+      --gold-deep:  #a07820;
+      --white:      #f4f1ea;
+      --grey:       #7a8490;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+
+    body {
+      background-color: var(--black);
+      color: var(--white);
+      font-family: 'Rajdhani', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ══ FLOATING CLOVERS ══ */
+    .clover-stage {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .clover-float {
+      position: absolute;
+      animation: floatUp linear infinite;
+      opacity: 0;
+    }
+    @keyframes floatUp {
+      0%   { opacity:0;   transform: translateY(110vh) rotate(0deg)   scale(1);   }
+      6%   { opacity:1; }
+      88%  { opacity:0.7; }
+      100% { opacity:0;   transform: translateY(-130vh) rotate(400deg) scale(1.15); }
+    }
+
+    /* ══ NAV ══ */
+    nav {
+      position: fixed;
+      top:0; left:0; right:0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 56px;
+      background: linear-gradient(180deg, rgba(6,8,10,0.97) 0%, transparent 100%);
+      backdrop-filter: blur(6px);
+    }
+    .nav-logo {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.1rem;
+      color: var(--gold);
+      text-shadow: 0 0 28px var(--gold), 0 0 56px rgba(232,184,75,0.3);
+    }
+    .nav-links {
+      display: flex; gap: 36px; list-style: none;
+    }
+    .nav-links a {
+      color: var(--grey);
+      text-decoration: none;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold) !important;
+      color: var(--black) !important;
+      padding: 10px 24px;
+      font-weight: 700 !important;
+      clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    }
+    .nav-cta:hover { background: var(--gold-bright) !important; }
+
+    /* ══ HERO ══ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 55% 70% at 15% 55%, rgba(232,184,75,0.07) 0%, transparent 60%),
+        radial-gradient(ellipse 45% 55% at 85% 30%, rgba(46,204,92,0.04) 0%, transparent 55%),
+        linear-gradient(155deg, #06080a 0%, #0c1014 45%, #06080a 100%);
+    }
+    .hero-grid {
+      position: absolute; inset: 0;
+      background-image:
+        repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(232,184,75,0.022) 80px),
+        repeating-linear-gradient(  0deg, transparent, transparent 79px, rgba(232,184,75,0.012) 80px);
+    }
+
+    /* Hero left */
+    .hero-left {
+      position: relative;
+      z-index: 10;
+      padding: 140px 48px 80px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .hero-eyebrow {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 6px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.2s forwards;
+    }
+    .hero-eyebrow::before { content:''; width:36px; height:1px; background:var(--gold); }
+
+    .hero-name {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(4rem, 8vw, 7.8rem);
+      line-height: 0.88;
+      color: var(--white);
+      text-shadow: 0 0 80px rgba(232,184,75,0.18);
+      margin-bottom: 12px;
+      opacity: 0;
+      animation: fadeUp 0.8s ease 0.38s forwards;
+    }
+    .hero-name .accent-g { color: var(--green); }
+
+    .hero-tagline {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(0.85rem, 1.8vw, 1.35rem);
+      letter-spacing: 8px;
+      color: var(--grey);
+      margin-bottom: 32px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.55s forwards;
+    }
+
+    .hero-rule {
+      width: 56px; height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      margin-bottom: 30px;
+      opacity: 0;
+      animation: fadeUp 0.6s ease 0.65s forwards;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 36px;
+      margin-bottom: 40px;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.78s forwards;
+    }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.62rem;
+      letter-spacing: 3px;
+      color: var(--grey);
+      text-transform: uppercase;
+      font-family: 'Oswald', sans-serif;
+    }
+
+    .hero-btns {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp 0.7s ease 0.9s forwards;
+    }
+
+    /* Hero right — reel */
+    .hero-right {
+      position: relative;
+      z-index: 10;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 100px 72px 60px 20px;
+      opacity: 0;
+      animation: fadeUp 1s ease 0.5s forwards;
+    }
+
+    .reel-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    /* Glow border */
+    .reel-glow {
+      position: absolute;
+      inset: -3px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--green) 50%, var(--gold) 100%);
+      z-index: -1;
+      opacity: 0.65;
+      filter: blur(3px);
+      animation: borderPulse 3s ease-in-out infinite;
+    }
+    @keyframes borderPulse {
+      0%,100% { opacity:0.5; filter:blur(3px); }
+      50%      { opacity:0.85; filter:blur(5px); }
+    }
+    .reel-border {
+      position: absolute; inset: -1px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--gold), var(--green), var(--gold));
+      z-index: -1;
+    }
+
+    /* Badge spinning */
+    .reel-badge {
+      position: absolute;
+      top: -18px; right: -18px;
+      width: 60px; height: 60px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 1px;
+      color: var(--black);
+      text-transform: uppercase;
+      z-index: 20;
+      box-shadow: 0 0 22px rgba(232,184,75,0.55);
+      animation: spinBadge 12s linear infinite;
+    }
+    @keyframes spinBadge { to { transform: rotate(360deg); } }
+    .reel-badge .emoji {
+      font-size: 1.5rem;
+      animation: spinBadge 12s linear infinite reverse;
+      display: block;
+    }
+
+    /* The embed itself */
+    .instagram-media {
+      border-radius: 14px !important;
+      min-width: 0 !important;
+      width: 100% !important;
+      max-width: 360px !important;
+      margin: 0 auto !important;
+    }
+
+    /* Fallback placeholder shown before embed loads */
+    .reel-fallback {
+      background: #0c1014;
+      border-radius: 14px;
+      min-height: 480px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 40px;
+      width: 100%;
+    }
+    .reel-fallback p {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 4px;
+      color: rgba(232,184,75,0.6);
+      text-transform: uppercase;
+    }
+    .reel-fallback a {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 12px 28px;
+      background: var(--gold);
+      color: var(--black);
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 3px;
+      text-decoration: none;
+      clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+    }
+
+    /* ══ TICKER ══ */
+    .ticker-wrap {
+      background: linear-gradient(90deg, var(--gold-deep) 0%, var(--gold) 40%, var(--gold-bright) 60%, var(--gold) 80%, var(--gold-deep) 100%);
+      padding: 11px 0;
+      overflow: hidden;
+      position: relative; z-index: 10;
+    }
+    .ticker-track {
+      display: flex; width: max-content;
+      animation: ticker 32s linear infinite;
+    }
+    .ticker-item {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.9rem; letter-spacing: 4px;
+      color: var(--black); white-space: nowrap; padding: 0 32px;
+    }
+    .ticker-dot { color: rgba(0,0,0,0.3); }
+    @keyframes ticker { to { transform: translateX(-50%); } }
+
+    /* ══ SECTIONS ══ */
+    section { position: relative; z-index: 1; padding: 100px 72px; }
+
+    .section-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.68rem; letter-spacing: 6px;
+      color: var(--gold); text-transform: uppercase;
+      margin-bottom: 14px;
+      display: flex; align-items: center; gap: 16px;
+    }
+    .section-label::after {
+      content: '';
+      flex: 1; height: 1px;
+      background: linear-gradient(to right, var(--gold), transparent);
+      max-width: 180px;
+    }
+    .section-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      line-height: 0.95; letter-spacing: 2px;
+      margin-bottom: 48px;
+    }
+
+    /* ══ ORIGINE ══ */
+    #origine {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+      background: var(--dark);
+    }
+    .origine-text p {
+      font-size: 1.1rem; line-height: 1.85;
+      color: var(--grey); margin-bottom: 20px; font-weight: 300;
+    }
+    .origine-text strong { color: var(--white); font-weight: 600; }
+    .origine-text .gv { color: var(--green); font-weight: 600; }
+
+    .card-block {
+      background: linear-gradient(135deg, rgba(232,184,75,0.05) 0%, rgba(6,8,10,0.95) 100%);
+      border: 1px solid rgba(232,184,75,0.18);
+      padding: 48px 40px;
+      clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+      position: relative;
+    }
+    .card-clover {
+      position: absolute; top: -26px; right: 36px;
+      font-size: 3.2rem;
+      filter: drop-shadow(0 0 18px rgba(46,204,92,0.6));
+      animation: bobble 5s ease-in-out infinite;
+    }
+    @keyframes bobble {
+      0%,100% { transform: translateY(0) rotate(-5deg); }
+      50%      { transform: translateY(-14px) rotate(8deg); }
+    }
+    .card-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.68rem; letter-spacing: 4px;
+      color: var(--gold); text-transform: uppercase; margin-bottom: 20px;
+    }
+    .cert-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .cert-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 14px;
+      background: rgba(232,184,75,0.05);
+      border-left: 2px solid var(--gold);
+      font-size: 0.85rem; font-weight: 600; letter-spacing: 1px;
+    }
+
+    /* ══ PARCOURS ══ */
+    #parcours { background: var(--black); }
+    .timeline-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 2px; margin-bottom: 56px;
+    }
+    .timeline-card {
+      background: rgba(232,184,75,0.03);
+      border: 1px solid rgba(232,184,75,0.09);
+      padding: 36px 28px;
+      transition: all 0.4s; position: relative; overflow: hidden;
+    }
+    .timeline-card::after {
+      content: ''; position: absolute;
+      bottom: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--gold), var(--green));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s;
+    }
+    .timeline-card:hover { background: rgba(232,184,75,0.06); border-color: rgba(232,184,75,0.25); }
+    .timeline-card:hover::after { transform: scaleX(1); }
+    .timeline-year {
+      font-family: 'Bebas Neue', sans-serif; font-size: 3rem;
+      color: rgba(232,184,75,0.11); line-height: 1; margin-bottom: 6px;
+    }
+    .timeline-event {
+      font-family: 'Oswald', sans-serif; font-size: 1rem;
+      font-weight: 600; letter-spacing: 1px; margin-bottom: 8px;
+    }
+    .timeline-desc { font-size: 0.88rem; color: var(--grey); line-height: 1.65; }
+
+    .collab-belt { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .chip {
+      padding: 7px 18px;
+      font-family: 'Oswald', sans-serif; font-size: 0.72rem;
+      letter-spacing: 2px; text-transform: uppercase;
+      clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+      transition: all 0.3s; cursor: default;
+    }
+    .chip-green { border: 1px solid rgba(46,204,92,0.25); color: rgba(46,204,92,0.65); }
+    .chip-green:hover { border-color: var(--green); color: var(--green); background: rgba(46,204,92,0.05); }
+    .chip-gold { border: 1px solid rgba(232,184,75,0.25); color: rgba(232,184,75,0.6); }
+    .chip-gold:hover { border-color: var(--gold); color: var(--gold); background: rgba(232,184,75,0.05); }
+
+    /* ══ VISION ══ */
+    #vision {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: start;
+      background: var(--dark);
+    }
+    .manifesto {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.7rem, 2.8vw, 2.8rem);
+      line-height: 1.12; letter-spacing: 2px;
+    }
+    .manifesto .au { color: var(--gold); }
+    .manifesto .gv { color: var(--green); }
+
+    .pillar-stack { display: flex; flex-direction: column; gap: 2px; }
+    .pillar {
+      padding: 26px 28px;
+      border-left: 3px solid transparent;
+      background: rgba(232,184,75,0.03);
+      transition: all 0.3s;
+    }
+    .pillar:hover {
+      border-left-color: var(--gold);
+      background: rgba(232,184,75,0.07);
+      transform: translateX(8px);
+    }
+    .pillar-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: rgba(232,184,75,0.14); }
+    .pillar-title { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: 2px; color: var(--gold); margin-bottom: 6px; }
+    .pillar-text { font-size: 0.88rem; color: var(--grey); line-height: 1.65; }
+
+    /* ══ SHOP ══ */
+    #shop { background: var(--black); text-align: center; }
+    #shop .section-label {
+      justify-content: center;
+    }
+    #shop .section-label::before {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(to left, var(--gold), transparent);
+      max-width: 180px;
+    }
+    .shop-lead {
+      font-size: 1.05rem; color: var(--grey);
+      max-width: 520px; margin: 0 auto 52px; line-height: 1.8;
+    }
+    .beat-grid {
+      display: grid; grid-template-columns: repeat(3,1fr);
+      gap: 16px; margin-bottom: 40px;
+    }
+    .beat-card {
+      position: relative;
+      background: rgba(232,184,75,0.04);
+      border: 1px solid rgba(232,184,75,0.13);
+      padding: 30px 22px 26px; text-align: left;
+      transition: all 0.4s;
+      clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+      text-decoration: none; display: block; color: var(--white);
+    }
+    .beat-card:hover {
+      border-color: var(--gold); background: rgba(232,184,75,0.08);
+      transform: translateY(-5px);
+      box-shadow: 0 18px 48px rgba(232,184,75,0.1);
+    }
+    .beat-type { font-family: 'Oswald', sans-serif; font-size: 0.6rem; letter-spacing: 4px; color: var(--green); text-transform: uppercase; margin-bottom: 10px; }
+    .beat-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.75rem; letter-spacing: 2px; margin-bottom: 6px; }
+    .beat-bpm { font-size: 0.76rem; color: var(--grey); font-family: 'Oswald', sans-serif; letter-spacing: 2px; }
+    .beat-price { margin-top: 18px; font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; color: var(--gold); }
+    .beat-play {
+      position: absolute; top: 18px; right: 18px;
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid rgba(232,184,75,0.3);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.95rem; color: var(--gold); transition: all 0.3s;
+    }
+    .beat-card:hover .beat-play { background: var(--gold); border-color: var(--gold); color: var(--black); }
+
+    .shop-actions { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
+
+    /* ══ SOCIAL ══ */
+    #social { text-align: center; background: var(--dark); padding: 80px 72px; }
+    #social .section-label { justify-content: center; }
+    #social .section-label::before { content:''; flex:1; height:1px; background:linear-gradient(to left, var(--gold), transparent); max-width:180px; }
+
+    .social-grid {
+      display: grid; grid-template-columns: repeat(4,1fr);
+      gap: 13px; max-width: 840px; margin: 0 auto 28px;
+    }
+    .social-card {
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
+      padding: 28px 14px;
+      border: 1px solid rgba(232,184,75,0.12);
+      background: rgba(232,184,75,0.025);
+      text-decoration: none; color: var(--grey);
+      font-family: 'Oswald', sans-serif; font-size: 0.7rem;
+      letter-spacing: 2px; text-transform: uppercase;
+      transition: all 0.3s;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    }
+    .social-card:hover {
+      border-color: var(--gold); color: var(--gold);
+      background: rgba(232,184,75,0.07); transform: translateY(-4px);
+    }
+    .social-icon { font-size: 1.75rem; filter: grayscale(1) brightness(0.55); transition: filter 0.3s; }
+    .social-card:hover .social-icon { filter: none; }
+
+    /* ══ FOOTER ══ */
+    footer {
+      border-top: 1px solid rgba(232,184,75,0.1);
+      padding: 44px 72px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: relative; z-index: 1; background: var(--black);
+    }
+    .footer-logo { font-family: 'Dancing Script', cursive; font-size: 1.75rem; color: var(--gold); text-shadow: 0 0 24px rgba(232,184,75,0.35); }
+    .footer-copy { font-size: 0.7rem; color: rgba(122,132,144,0.45); letter-spacing: 2px; font-family: 'Oswald', sans-serif; }
+    .footer-label { font-family: 'Oswald', sans-serif; font-size: 0.65rem; letter-spacing: 4px; color: rgba(46,204,92,0.32); }
+
+    /* ══ BUTTONS ══ */
+    .btn-gold {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 30px;
+      background: var(--gold); color: var(--black);
+      font-family: 'Oswald', sans-serif; font-weight: 700;
+      font-size: 0.82rem; letter-spacing: 3px; text-transform: uppercase;
+      text-decoration: none;
+      clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+      transition: all 0.3s;
+    }
+    .btn-gold:hover { background: var(--gold-bright); transform: translateY(-2px); box-shadow: 0 10px 32px rgba(232,184,75,0.35); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 30px;
+      border: 1px solid rgba(232,184,75,0.4); color: var(--gold);
+      font-family: 'Oswald', sans-serif; font-weight: 600;
+      font-size: 0.82rem; letter-spacing: 3px; text-transform: uppercase;
+      text-decoration: none;
+      clip-path: polygon(12px 0%, 100% 0%, calc(100% - 12px) 100%, 0% 100%);
+      transition: all 0.3s;
+    }
+    .btn-ghost:hover { background: rgba(232,184,75,0.08); border-color: var(--gold); transform: translateY(-2px); }
+
+    /* ══ ANIMATIONS ══ */
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(24px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .reveal { opacity:0; transform:translateY(24px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.in { opacity:1; transform:translateY(0); }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links { display: none; }
+      #hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 100px 24px 40px; }
+      .hero-right { padding: 0 24px 60px; height: auto; }
+      .reel-wrap { max-width: 300px; margin: 0 auto; }
+      section { padding: 70px 24px; }
+      #origine, #vision { grid-template-columns: 1fr; gap: 40px; }
+      .timeline-grid, .beat-grid { grid-template-columns: 1fr; }
+      .social-grid { grid-template-columns: repeat(2,1fr); }
+      footer { flex-direction: column; gap: 14px; text-align: center; padding: 36px 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FLOATING CLOVERS BG -->
+  <div class="clover-stage" id="cloverStage"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Farfadet</div>
+    <ul class="nav-links">
+      <li><a href="#origine">Origine</a></li>
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#vision">Vision</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="https://farfadetbeat.beatstars.com/" target="_blank" class="nav-cta">Acheter des beats</a></li>
+    </ul>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+
+    <!-- LEFT -->
+    <div class="hero-left">
+      <div class="hero-eyebrow">Joy Ride Records · Montréal</div>
+      <h1 class="hero-name">Farfadet<span class="accent-g">Beat</span><br/>🍀</h1>
+      <div class="hero-tagline">Rapper · Producer · Sound Engineer</div>
+      <div class="hero-rule"></div>
+      <div class="hero-stats">
+        <div>
+          <div class="stat-num">12</div>
+          <div class="stat-label">Certifications</div>
+        </div>
+        <div>
+          <div class="stat-num">📀💿</div>
+          <div class="stat-label">Or & Platine</div>
+        </div>
+        <div>
+          <div class="stat-num">MTL</div>
+          <div class="stat-label">Montréal QC</div>
+        </div>
+      </div>
+      <div class="hero-btns">
+        <a href="#shop" class="btn-gold">🎵 Explorer les beats</a>
+        <a href="#parcours" class="btn-ghost">Son parcours</a>
+      </div>
+    </div>
+
+    <!-- RIGHT — Instagram Reel -->
+    <div class="hero-right">
+      <div class="reel-wrap">
+        <div class="reel-glow"></div>
+        <div class="reel-border"></div>
+        <div class="reel-badge"><span class="emoji">🍀</span></div>
+
+        <blockquote
+          class="instagram-media"
+          data-instgrm-permalink="https://www.instagram.com/reel/DWC1Z9NpLWM/?utm_source=ig_embed"
+          data-instgrm-version="14"
+          style="background:#0c1014;border:0;border-radius:14px;box-shadow:none;margin:0 auto;min-width:0;padding:0;width:100%;max-width:360px;"
+        >
+          <!-- Fallback shown while embed loads -->
+          <div style="padding:20px;">
+            <div style="
+              background:linear-gradient(135deg,rgba(232,184,75,0.1),rgba(46,204,92,0.07));
+              border-radius:10px;min-height:400px;
+              display:flex;flex-direction:column;
+              align-items:center;justify-content:center;gap:14px;
+            ">
+              <div style="font-size:3.5rem;">🍀</div>
+              <p style="font-family:'Oswald',sans-serif;font-size:0.65rem;letter-spacing:5px;color:rgba(232,184,75,0.7);text-transform:uppercase;">Dernier Reel</p>
+              <p style="font-size:0.8rem;color:rgba(255,255,255,0.3);font-family:sans-serif;">Chargement…</p>
+              <a href="https://www.instagram.com/reel/DWC1Z9NpLWM/" target="_blank"
+                 style="margin-top:8px;padding:11px 24px;background:var(--gold);color:#06080a;font-family:'Oswald',sans-serif;font-weight:700;font-size:0.75rem;letter-spacing:3px;text-decoration:none;text-transform:uppercase;clip-path:polygon(10px 0%,100% 0%,calc(100% - 10px) 100%,0% 100%);">
+                ▶ Voir sur Instagram
+              </a>
+            </div>
+          </div>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span class="ticker-item">FARFADETBEAT 🍀</span><span class="ticker-item ticker-dot">◆</span>
+      <span class="ticker-item">12 CERTIFICATIONS OR & PLATINE 📀💿</span><span class="ticker-item ticker-dot">◆</span>
+      <span class="ticker-item">JOY RIDE RECORDS</span><span class="ticker-item ticker-dot">◆</span>
+      <span class="ticker-item">RAPPER · PRODUCER · SOUND ENGINEER</span><span class="ticker-item ticker-dot">◆</span>
+      <span class="ticker-item">DISPONIBLE SUR BEATSTARS</span><span class="ticker-item ticker-dot">◆</span>
+      <span class="ticker-item">FARFADETBEAT 🍀</span><span class="ticker-item ticker-dot">◆</span>
+      <span class="ticker-item">12 CERTIFICATIONS OR & PLATINE 📀💿</span><span class="ticker-item ticker-dot">◆</span>
+      <span class="ticker-item">JOY RIDE RECORDS</span><span class="ticker-item ticker-dot">◆</span>
+      <span class="ticker-item">RAPPER · PRODUCER · SOUND ENGINEER</span><span class="ticker-item ticker-dot">◆</span>
+      <span class="ticker-item">DISPONIBLE SUR BEATSTARS</span><span class="ticker-item ticker-dot">◆</span>
+    </div>
+  </div>
+
+  <!-- ══ ORIGINE ══ -->
+  <section id="origine">
+    <div class="origine-text">
+      <div class="section-label">01 — Origine</div>
+      <h2 class="section-title">L'ADN<br/>D'UN<br/>BÂTISSEUR</h2>
+      <p>Né de la passion brute pour la musique, <strong>FarfadetBeat</strong> s'est forgé un univers sonore singulier — quelque part entre les rues de Montréal, les studios de nuit, et les beats qui font vibrer la scène rap québécoise.</p>
+      <p>Ce n'est pas juste un producteur. C'est un <strong>architecte du son</strong> — chaque beat est une fondation sur laquelle les rappeurs construisent leurs histoires les plus vraies.</p>
+      <p>Sous les couleurs de <strong>Joy Ride Records</strong>, il bâtit une discographie dense, cohérente, et <span class="gv">reconnaissable à la première écoute.</span></p>
+    </div>
+    <div class="card-block reveal">
+      <div class="card-clover">🍀</div>
+      <div class="card-label">Palmarès & Certifications</div>
+      <div class="cert-grid">
+        <div class="cert-item">📀 Or × 6</div>
+        <div class="cert-item">💿 Platine × 6</div>
+        <div class="cert-item">🎯 Sound Eng.</div>
+        <div class="cert-item">🎙️ Rapper</div>
+        <div class="cert-item">🎛️ Producer</div>
+        <div class="cert-item">🏠 Joy Ride</div>
+      </div>
+      <div style="margin-top:26px;padding-top:20px;border-top:1px solid rgba(232,184,75,0.12)">
+        <div class="card-label">Label</div>
+        <p style="color:var(--grey);font-size:0.92rem;">Joy Ride Records — Montréal, QC</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PARCOURS ══ -->
+  <section id="parcours">
+    <div class="section-label">02 — Parcours</div>
+    <h2 class="section-title">LA ROUTE<br/>DE LA GLOIRE</h2>
+    <div class="timeline-grid">
+      <div class="timeline-card reveal"><div class="timeline-year">2018</div><div class="timeline-event">Les Débuts</div><div class="timeline-desc">Premier pas dans la production. Des instrumentales brutes, mais une vision déjà claire.</div></div>
+      <div class="timeline-card reveal"><div class="timeline-year">2020</div><div class="timeline-event">Joy Ride Records</div><div class="timeline-desc">Intégration au label montréalais Joy Ride Records. Le début d'une structure solide.</div></div>
+      <div class="timeline-card reveal"><div class="timeline-year">2022</div><div class="timeline-event">Premières Certifications</div><div class="timeline-desc">Les certifications or et platine s'accumulent. Ses productions deviennent des standards.</div></div>
+      <div class="timeline-card reveal"><div class="timeline-year">2023</div><div class="timeline-event">12 Certifications</div><div class="timeline-desc">Le milestone : 12 certifications or et platine. Impossible à ignorer dans le hip-hop francophone.</div></div>
+      <div class="timeline-card reveal"><div class="timeline-year">2024</div><div class="timeline-event">BeatStars & Digital</div><div class="timeline-desc">Expansion vers la vente de beats en ligne. Catalogue accessible aux artistes du monde entier.</div></div>
+      <div class="timeline-card reveal"><div class="timeline-year">2025</div><div class="timeline-event">La Prochaine Vague</div><div class="timeline-desc">Plus de collabs. Plus de son. Le chapitre le plus lourd de sa discographie est encore à venir.</div></div>
+    </div>
+    <div class="collab-belt">
+      <span class="chip chip-gold">Joy Ride Records</span>
+      <span class="chip chip-green">Rap Francophone</span>
+      <span class="chip chip-gold">Artistes Québécois</span>
+      <span class="chip chip-green">Prod. Indépendants</span>
+      <span class="chip chip-gold">Montréal QC</span>
+      <span class="chip chip-green">Hip-Hop QC</span>
+      <span class="chip chip-gold">Sound Design</span>
+      <span class="chip chip-green">Mixing & Mastering</span>
+    </div>
+  </section>
+
+  <!-- ══ VISION ══ -->
+  <section id="vision">
+    <div>
+      <div class="section-label">03 — Vision</div>
+      <h2 class="section-title">L'ÂPRE<br/>VÉRITÉ<br/>DU SON</h2>
+      <div class="manifesto">
+        Chaque beat que je crée<br/>
+        est une <span class="au">confession</span>.<br/>
+        Un monde sonore<br/>
+        bâti pour que les <span class="gv">plus grands</span><br/>
+        puissent se retrouver.
+      </div>
+    </div>
+    <div class="pillar-stack">
+      <div class="pillar reveal"><div class="pillar-num">01</div><div class="pillar-title">Authenticité</div><div class="pillar-text">Pas de tendance. Pas de compromis. Chaque production porte une signature reconnaissable entre mille.</div></div>
+      <div class="pillar reveal"><div class="pillar-num">02</div><div class="pillar-title">Architecture Sonore</div><div class="pillar-text">Son ingénierie du son n'est pas un service — c'est un artisanat. Du mixage au mastering, tout sert l'émotion.</div></div>
+      <div class="pillar reveal"><div class="pillar-num">03</div><div class="pillar-title">Communauté</div><div class="pillar-text">Élever les artistes de la scène québécoise. Construire une famille sonore, pas juste une carrière.</div></div>
+      <div class="pillar reveal"><div class="pillar-num">04</div><div class="pillar-title">Héritage</div><div class="pillar-text">12 certifications aujourd'hui. L'objectif : être le nom qu'on cite quand on parle de la génération.</div></div>
+    </div>
+  </section>
+
+  <!-- ══ SHOP ══ -->
+  <section id="shop">
+    <div class="section-label">04 — Boutique</div>
+    <h2 class="section-title">ACHÈTE<br/>DES BEATS</h2>
+    <p class="shop-lead">Des instrumentales exclusives prêtes à transformer tes textes en hits. Licensing flexible — du non-exclusif à l'exclusif total.</p>
+    <div class="beat-grid">
+      <a class="beat-card reveal" href="https://farfadetbeat.beatstars.com/" target="_blank">
+        <div class="beat-type">Trap · 140 BPM</div>
+        <div class="beat-name">Dark Clover</div>
+        <div class="beat-bpm">140 BPM · Fa mineur</div>
+        <div class="beat-price">29.99$</div>
+        <div class="beat-play">▶</div>
+      </a>
+      <a class="beat-card reveal" href="https://farfadetbeat.beatstars.com/" target="_blank">
+        <div class="beat-type">Drill · 145 BPM</div>
+        <div class="beat-name">Nuit Sans Fin</div>
+        <div class="beat-bpm">145 BPM · Ré mineur</div>
+        <div class="beat-price">34.99$</div>
+        <div class="beat-play">▶</div>
+      </a>
+      <a class="beat-card reveal" href="https://farfadetbeat.beatstars.com/" target="_blank">
+        <div class="beat-type">Boom-Bap · 90 BPM</div>
+        <div class="beat-name">Joy Ride</div>
+        <div class="beat-bpm">90 BPM · Sol mineur</div>
+        <div class="beat-price">24.99$</div>
+        <div class="beat-play">▶</div>
+      </a>
+    </div>
+    <div class="shop-actions">
+      <a href="https://farfadetbeat.beatstars.com/?utm_source=ig&utm_medium=social&utm_content=link_in_bio" target="_blank" class="btn-gold">🎛️ Catalogue complet sur BeatStars</a>
+      <a href="mailto:farfadetbeat@gmail.com" class="btn-ghost">📩 Contact exclusif</a>
+    </div>
+  </section>
+
+  <!-- ══ SOCIAL ══ -->
+  <section id="social">
+    <div class="section-label">05 — Réseaux</div>
+    <h2 class="section-title">RESTE<br/>CONNECTÉ</h2>
+    <div class="social-grid">
+      <a class="social-card" href="https://www.instagram.com/farfadetbeat/" target="_blank"><div class="social-icon">📸</div>Instagram</a>
+      <a class="social-card" href="https://farfadetbeat.beatstars.com/" target="_blank"><div class="social-icon">🎛️</div>BeatStars</a>
+      <a class="social-card" href="https://www.tiktok.com/@farfadetbeat" target="_blank"><div class="social-icon">🎵</div>TikTok</a>
+      <a class="social-card" href="https://open.spotify.com/search/farfadetbeat" target="_blank"><div class="social-icon">🎧</div>Spotify</a>
+      <a class="social-card" href="https://music.apple.com/search?term=farfadetbeat" target="_blank"><div class="social-icon">🍎</div>Apple Music</a>
+      <a class="social-card" href="https://www.youtube.com/@farfadetbeat" target="_blank"><div class="social-icon">▶️</div>YouTube</a>
+      <a class="social-card" href="https://twitter.com/farfadetbeat" target="_blank"><div class="social-icon">𝕏</div>Twitter / X</a>
+      <a class="social-card" href="mailto:farfadetbeat@gmail.com"><div class="social-icon">📩</div>Contact</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">FarfadetBeat 🍀</div>
+    <div class="footer-copy">© 2025 FarfadetBeat · Joy Ride Records · Montréal, QC</div>
+    <div class="footer-label">Built with 🍀</div>
+  </footer>
+
+  <!-- Instagram embed.js -->
+  <script async src="https://www.instagram.com/embed.js"></script>
+
+  <script>
+    /* ══ GENERATE FLOATING CLOVERS ══ */
+    (function() {
+      const stage = document.getElementById('cloverStage');
+      function makeSvg(sz, col, op) {
+        return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" width="${sz}" height="${sz}">
+          <circle cx="50" cy="27" r="24" fill="${col}"/>
+          <circle cx="73" cy="50" r="24" fill="${col}"/>
+          <circle cx="50" cy="73" r="24" fill="${col}"/>
+          <circle cx="27" cy="50" r="24" fill="${col}"/>
+          <rect x="47" y="72" width="6" height="22" rx="3" fill="${col}"/>
+        </svg>`;
+      }
+      const defs = [
+        { sz:170, x:'4%',  delay:0,   dur:20, col:'#e8b84b', op:.06 },
+        { sz:80,  x:'16%', delay:5,   dur:14, col:'#2ecc5c', op:.07 },
+        { sz:230, x:'33%', delay:9,   dur:25, col:'#e8b84b', op:.04 },
+        { sz:55,  x:'50%', delay:2,   dur:12, col:'#2ecc5c', op:.08 },
+        { sz:140, x:'65%', delay:13,  dur:21, col:'#e8b84b', op:.05 },
+        { sz:95,  x:'80%', delay:6,   dur:17, col:'#2ecc5c', op:.06 },
+        { sz:190, x:'91%', delay:16,  dur:26, col:'#e8b84b', op:.04 },
+        { sz:45,  x:'40%', delay:8,   dur:11, col:'#f5d06a', op:.07 },
+        { sz:115, x:'73%', delay:3,   dur:18, col:'#e8b84b', op:.05 },
+        { sz:70,  x:'9%',  delay:18,  dur:15, col:'#2ecc5c', op:.06 },
+        { sz:155, x:'57%', delay:7,   dur:22, col:'#f5d06a', op:.05 },
+        { sz:105, x:'26%', delay:11,  dur:19, col:'#2ecc5c', op:.05 },
+        { sz:60,  x:'88%', delay:14,  dur:13, col:'#e8b84b', op:.07 },
+      ];
+      defs.forEach(d => {
+        const el = document.createElement('div');
+        el.className = 'clover-float';
+        el.innerHTML = makeSvg(d.sz, d.col, d.op);
+        el.style.cssText = `left:${d.x};bottom:-${d.sz+20}px;width:${d.sz}px;height:${d.sz}px;animation-duration:${d.dur}s;animation-delay:${d.delay}s;filter:blur(0.6px);`;
+        stage.appendChild(el);
+      });
+    })();
+
+    /* ══ SCROLL REVEAL ══ */
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('in'); obs.unobserve(e.target); }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    /* ══ INSTAGRAM re-process ══ */
+    window.addEventListener('load', () => {
+      if (window.instgrm) window.instgrm.Embeds.process();
+    });
+  </script>
+</body>
+</html>
